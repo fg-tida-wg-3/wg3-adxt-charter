@@ -16,10 +16,10 @@ Charter Information
    :widths: 30 70
 
    * - **Charter version**
-     - 0.2
+     - 0.3 (proposed)
 
    * - **Date**
-     - 2026-11-16
+     - 2026-12-08
 
    * - **Status**
      - Draft
@@ -40,10 +40,13 @@ Charter Information
      - Agent Discovery and Cross-Border Trust (ADXT); name to be confirmed by the co-chairs
 
    * - FG-TIDA theme(s) covered
-     - FG-TIDA/themes#45 and FG-TIDA/themes#2, with any further themes grouped into this working group by the FG-TIDA management; ToR clause 4.2 and Annex A.1.1, A.1.3, A.1.8, A.3.2
+     - FG-TIDA/themes#45 and FG-TIDA/themes#2, with any further themes grouped into this working group by the FG-TIDA management; ToR clause 4.2 and Annex A.1.1, A.1.3, A.1.8, A.2.2, A.3.2
 
    * - Chair(s) / co-chairs
-     - [Co-chair]; [Co-chair]. Provisional, subject to approval at the first FG-TIDA meeting
+     - Nic Williams, approved at the first FG-TIDA meeting (Paris, 2026-12-01); [Co-chair]
+
+   * - Co-proposers
+     - Jaedoo Kim (PAX S&T); Juhan Saar (Lumenise Koda); Victor Davidenko (Scarp Protocol Inc.); Jewel Darlington (Solutions by Jewel), for the invalidation part of deliverable 3. As stated on FG-TIDA/themes#62 or in the Paris meeting chat; to be confirmed by the co-chairs
 
    * - Editor(s) of the main deliverables
      - To be agreed by the working group
@@ -55,7 +58,7 @@ Charter Information
      - `Charter repository <https://github.com/fg-tida-wg-3/wg3-adxt-charter>`_; `issue tracker <https://github.com/fg-tida-wg-3/wg3-adxt-charter/issues>`_
 
    * - Charter status and version
-     - Draft, version 0.2
+     - Draft, version 0.3 (proposed)
 
 .. _2-background-and-problem-statement:
 
@@ -130,17 +133,17 @@ Out of Scope / Non-Goals
    * - 1
      - Agent discovery: requirements (technical report)
      - Requirements for finding and verifying agents, derived from submitted use cases.
-     - fg-tida-wg0/use-cases#26, #37, #52; FG-TIDA/themes#45, #10, #19, #53
+     - fg-tida-wg0/use-cases#26, #37, #52, #82, #83, #84; FG-TIDA/themes#45, #10, #19, #53
 
    * - 2
      - Discovery evidence: requirements and analysis (technical report)
      - The identity, credential, registration and status evidence a discovered agent's record points to, and the requirements it must meet, described independently of any encoding or protocol.
-     - fg-tida-wg0/use-cases#26, #27, #32, #52, #60; FG-TIDA/themes#29, #5, #4, #39, #44
+     - fg-tida-wg0/use-cases#26, #27, #32, #38, #39, #52, #60; FG-TIDA/themes#29, #5, #4, #39, #44; FG-TIDA-INCUBATION-003; FG-TIDA-INCUBATION-004
 
    * - 3
      - Cross-border recognition: requirements (technical report)
      - Issuer acceptance, revocation and freshness across jurisdictions (ToR A.3.2).
-     - fg-tida-wg0/use-cases#37, #52; FG-TIDA/themes#8, #29, #5
+     - fg-tida-wg0/use-cases#33, #37, #52; FG-TIDA/themes#8, #29, #5; FG-TIDA-INCUBATION-003; FG-TIDA-INCUBATION-004
 
    * - 4
      - Gap analysis of existing discovery work (technical report)
@@ -195,6 +198,9 @@ Out of Scope / Non-Goals
    * - FG-TIDA WG2
      - Design-invariant identity that a discovery record may reference; WG2 consumes verified discovery results.
 
+   * - Governance Anchors and Cross-Border Recognition group (FG-TIDA-INCUBATION-011)
+     - Who may issue each kind of fact, and how recognition between jurisdictions is governed. WG3 states the acceptance rules a relying party applies to discovery evidence, and its issuer-acceptance rules can reference that group's recognition framework.
+
    * - Work under FG-TIDA/themes#5 and #29
      - Authority behind an agent, and whether a connection should exist.
 
@@ -202,7 +208,7 @@ Out of Scope / Non-Goals
      - Registry and ReferenceRecord definitions referenced by deliverable 2.
 
    * - ITU-T SG17
-     - Parent group; X.1285 identity work, complemented without duplication.
+     - Parent group; X.1285 identity work, complemented without duplication. The deliverables define no data model, terminology or protocol; deliverable 2 is offered as input to Question 10/17's work on agentic AI identity, including X.aiidm and X.gaiv.
 
    * - IETF DAWN
      - Input to deliverable 4. DAWN's charter names FG-TIDA as a coordination body; no liaison established.
@@ -219,7 +225,7 @@ Each deliverable will be tracked in its own issue in the working group repositor
 9. Security and Privacy Considerations
 --------------------------------------
 
-A discovery result is a hint, never an authorization. The deliverables must keep locating an agent separate from trusting it, so a lookalike listing cannot pass itself off as a principal. They must also assume the discovery service is not neutral: any single operator can delist, rank down or quietly omit an agent.
+A discovery result is a hint, never an authorization. The deliverables must keep locating an agent separate from trusting it, so a lookalike listing cannot pass itself off as a principal. An agent that makes first contact without having been discovered is treated the same way: its declaration of who it is and whom it acts for is a discovery result, a hint, never an authorization. They must also assume the discovery service is not neutral: any single operator can delist, rank down or quietly omit an agent.
 
 Privacy cuts both ways. Published metadata exposes the publisher, revealing business relationships and enabling profiling, and discovery services hold trust information about every agent they list (FG-TIDA/themes#19). The lookup exposes the requester, because what you search for says what you intend to do. The deliverables must limit what is exposed on both sides, and to whom.
 
@@ -252,3 +258,7 @@ Following completion, the deliverables may be offered as input to ITU-T Study Gr
    * - 0.2
      - 2026-11-16
      - Aligned with WG1/WG2 charters; deliverables as technical reports; use cases and terminology deferred to WG0
+
+   * - 0.3 (proposed)
+     - 2026-12-08
+     - Proposed from FG-TIDA/themes#62 and the Paris meeting, for the co-chairs' approval: co-chair and co-proposers; further inputs to deliverables 1 to 3; ToR Annex A.2.2; coordination with the Governance Anchors and Cross-Border Recognition group and with SG17 Question 10; first contact in section 9
